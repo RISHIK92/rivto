@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package ai;
+
+option go_package = "github.com/ai-router/api";
+
+// AI Router service definition
+service AIRouter {
+  // Submit a query to the AI router
+  rpc Query(QueryRequest) returns (QueryResponse);
+  
+  // Get user credits information
+  rpc GetCredits(CreditsRequest) returns (CreditsResponse);
+  
+  // Health check
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+
+// Query request message
+message QueryRequest {
+  string prompt = 1;
+  string model_preference = 2;
+  int32 max_tokens = 3;
+  float temperature = 4;
+  map<string, string> metadata = 5;
+}
+
+// Query response message
+message QueryResponse {
+  string response = 1;
+  string model_used = 2;
+  int32 tokens_used = 3;
+  float cost = 4;
+  string request_id = 5;
+}
+
+// Credits request message
+message CreditsRequest {
+  string user_id = 1;
+}
+
+// Credits response message
+message CreditsResponse {
+  float remaining_credits = 1;
+  float total_credits = 2;
+  string billing_period = 3;
+}
+
+// Health check messages
+message HealthRequest {}
+
+message HealthResponse {
+  string status = 1;
+  string version = 2;
+}

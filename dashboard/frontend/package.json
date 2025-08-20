@@ -1,0 +1,28 @@
+{
+  "name": "ai-router-dashboard",
+  "version": "1.0.0",
+  "description": "Dashboard frontend for AI Router",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^14.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "axios": "^1.6.0",
+    "recharts": "^2.8.0",
+    "@headlessui/react": "^1.7.0",
+    "@heroicons/react": "^2.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.45.0",
+    "eslint-config-next": "^14.0.0",
+    "tailwindcss": "^3.3.0",
+    "autoprefixer": "^10.4.15",
+    "postcss": "^8.4.28"
+  }
+}
